@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="AI 엔지니어를 지망하는 세종대학교 인공지능학과 학생 Jinwoo의 포트폴리오. RAG, LLM API, 데이터 분석 프로젝트와 수상 경력을 소개합니다." />
-  <title>Jinwoo | AI Engineer Portfolio</title>
+  <meta name="description" content="AI 엔지니어를 지망하는 세종대학교 인공지능학과 학생 오진우의 포트폴리오. RAG, LLM API, 데이터 분석 프로젝트와 수상 경력을 소개합니다." />
+  <title>오진우 | AI 엔지니어 포트폴리오</title>
   <!--
     [나중에 채울 곳] 파일에서 "TODO"를 검색하세요.
     주석으로 감싼 부분은 화면에 보이지 않습니다. 내용을 채운 뒤 주석 기호를 지우면 표시됩니다.
@@ -50,25 +50,28 @@
     .navlinks { display: flex; gap: 26px; font-size: 14px; font-weight: 600; color: var(--gray); }
     .navlinks a:hover { color: var(--red); }
 
-    /* 첫 화면 */
-    .hero { background: #fff; border-bottom: 1px solid var(--line); }
-    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: center; padding: 48px 0; }
-    .role { color: var(--red); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
-    .hero h1 { font-size: clamp(30px, 4.2vw, 44px); line-height: 1.28; letter-spacing: -.04em; font-weight: 800; }
-    .lead { color: var(--gray); font-size: 16px; line-height: 1.75; max-width: 600px; margin-top: 14px; }
-    .stack { font-size: 14px; font-weight: 600; margin-top: 14px; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .btn { padding: 11px 18px; border: 1px solid #c9d0d5; border-radius: 8px; background: #fff; font-size: 14px; font-weight: 700; }
+    /* 첫 화면: 왼쪽 프로필, 오른쪽 이력 */
+    .intro { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding-top: 28px; }
+    .profile { display: flex; flex-direction: column; padding: 28px 24px; }
+    .photo {
+      width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; overflow: hidden;
+      background: #d3d7da url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%2393999e'%3E%3Ccircle cx='50' cy='38' r='18'/%3E%3Cellipse cx='50' cy='88' rx='34' ry='26'/%3E%3C/svg%3E") center/cover;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile h1 { font-size: 30px; line-height: 1.3; letter-spacing: -.03em; text-align: center; }
+    .role { color: var(--red); font-size: 15px; font-weight: 700; text-align: center; }
+    .tagline { font-size: 16px; font-weight: 600; line-height: 1.6; text-align: center; margin: 16px 0 20px; }
+    .contact { display: grid; gap: 10px; padding: 18px 0 22px; border-top: 1px solid var(--line); font-size: 14px; }
+    .contact div { display: grid; grid-template-columns: 54px 1fr; gap: 8px; }
+    .contact dt { color: var(--gray); }
+    .contact dd { font-weight: 600; min-width: 0; }
+    .contact a:hover { color: var(--red); text-decoration: underline; }
+    .btn { display: block; padding: 11px 18px; border: 1px solid #c9d0d5; border-radius: 8px; background: #fff; font-size: 14px; font-weight: 700; text-align: center; }
+    .btn + .btn { margin-top: 8px; }
     .btn:hover { border-color: var(--red); color: var(--red); }
     .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
     .btn.primary:hover { background: var(--red-dark); }
-    .hero-side { display: flex; align-items: center; gap: 32px; }
-    .photo { width: 170px; height: 210px; object-fit: cover; border-radius: 12px; }
-    .facts { display: grid; gap: 18px; min-width: 220px; padding-left: 28px; border-left: 1px solid var(--line); }
-    .facts div { display: flex; flex-direction: column-reverse; }
-    .facts dt { font-size: 13px; color: var(--gray); }
-    .facts dd { font-size: 28px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; }
-    .facts dd small { font-size: 14px; font-weight: 500; color: var(--gray); }
+    .profile .btn.primary { margin-top: auto; }
 
     /* 공통 섹션 */
     section { padding: 40px 0 0; }
@@ -93,24 +96,26 @@
     .links { display: flex; gap: 16px; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--red); }
     .links a:hover { text-decoration: underline; }
 
-    /* 수상 · 자격증 · 학력 */
-    .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .bottom .panel { padding: 24px; min-width: 0; }
-    .bottom h2 { font-size: 20px; margin-bottom: 12px; }
-    .rows li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
-    .rows li:first-child { border-top: 0; padding-top: 0; }
-    .rows b { font-weight: 700; }
-    .rows span { grid-column: 1; font-size: 13px; color: var(--gray); }
-    .rows strong { grid-column: 2; grid-row: 1; color: var(--red); }
-    .certs { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 5px; font-size: 14px; }
-    .certs b { margin-right: 10px; }
+    /* 학력 · 수상 · 자격증 */
+    .record { padding: 24px 28px; min-width: 0; }
+    .record section { padding: 0; }
+    .record section + section { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 18px; }
+    .record h2 { font-size: 18px; color: var(--red); margin-bottom: 10px; }
+    .edu { display: grid; grid-template-columns: 210px 1fr; gap: 32px; }
+    .edu > div { min-width: 0; }
     .school { font-size: 14px; color: var(--gray); }
-    .school b { color: var(--ink); font-size: 15px; }
-    .scores { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 12px 0 16px; }
-    .scores div { display: flex; align-items: baseline; gap: 8px; }
-    .scores dt { font-size: 13px; color: var(--gray); }
+    .school b { color: var(--ink); font-size: 16px; }
+    .scores { display: grid; gap: 4px; margin-top: 12px; }
+    .scores div { display: flex; align-items: baseline; justify-content: space-between; }
+    .scores dt { font-size: 14px; color: var(--gray); }
     .scores dd { font-size: 20px; font-weight: 800; }
     .scores small { font-size: 13px; font-weight: 500; color: var(--gray); }
+    .rows { display: grid; gap: 8px; font-size: 14px; }
+    .rows li { display: grid; grid-template-columns: 64px 250px 1fr; gap: 0 12px; align-items: baseline; }
+    .rows strong { order: -1; color: var(--red); }
+    .rows span { font-size: 13px; color: var(--gray); }
+    .certs { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: var(--gray); }
+    .certs b { color: var(--ink); margin-right: 4px; }
     .charthead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; font-weight: 700; }
     .legend { display: flex; gap: 14px; font-weight: 500; color: var(--gray); }
     .legend i { display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle; }
@@ -128,17 +133,16 @@
     .footer-links a:hover { color: var(--red); }
 
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; padding: 36px 0; }
-      .facts { grid-template-columns: repeat(3, auto); gap: 24px; padding: 0; border: 0; min-width: 0; }
-      .hero-side { flex-wrap: wrap; }
-      .projects, .bottom { grid-template-columns: 1fr; }
+      .intro, .projects { grid-template-columns: 1fr; }
     }
     @media (max-width: 650px) {
       .container { width: calc(100% - 32px); }
       .navlinks { gap: 16px; }
-      .facts { gap: 18px; }
-      .facts dd { font-size: 22px; }
-      .project-body, .bottom .panel { padding: 18px; }
+      .intro { padding-top: 16px; }
+      .record, .project-body { padding: 18px; }
+      .edu { grid-template-columns: 1fr; gap: 18px; }
+      .rows li { grid-template-columns: 64px 1fr; }
+      .rows span { grid-column: 2; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -148,44 +152,81 @@
 
 <header class="topbar">
   <nav class="nav container" aria-label="주 메뉴">
-    <a class="brand" href="#main">Jinwoo</a>
+    <a class="brand" href="#main">오진우</a>
     <div class="navlinks">
-      <a href="#projects">프로젝트</a>
-      <a href="#awards">수상</a>
       <a href="#education">학력</a>
+      <a href="#awards">수상</a>
+      <a href="#projects">프로젝트</a>
     </div>
   </nav>
 </header>
 
 <main id="main">
-  <div class="hero">
-    <div class="hero-grid container">
-      <div>
-        <p class="role">AI 엔지니어 지망 · 세종대학교 인공지능학과</p>
-        <h1>LLM과 데이터로<br>서비스를 만드는 Jinwoo입니다</h1>
-        <p class="lead">출처를 표시하는 RAG 챗봇, 규칙과 LLM을 결합한 웹 에이전트 행동 예측, 공공데이터 분석 프로젝트를 수행했습니다.</p>
-        <p class="stack">Python · SQL · LLM API · RAG · Machine Learning</p>
-        <div class="buttons">
-          <a class="btn primary" href="#projects">프로젝트 보기</a>
-          <a class="btn" href="https://github.com/jinwoo1103" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <!-- TODO 이력서: resume.pdf를 이 폴더에 넣고 주석 해제
-          <a class="btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">이력서 PDF</a>
-          -->
-          <!-- TODO 이메일: 공개할 주소로 바꾸고 주석 해제
-          <a class="btn" href="mailto:이메일주소">이메일</a>
-          -->
+  <div class="intro container">
+    <aside class="panel profile" id="contact" aria-label="프로필">
+      <!-- 프로필 사진: profile.jpg를 이 폴더에 넣으면 자동으로 표시됩니다 -->
+      <div class="photo"><img src="profile.jpg" alt="오진우 프로필 사진" onerror="this.remove()"></div>
+      <h1>오진우</h1>
+      <p class="role">AI 엔지니어 지망</p>
+      <p class="tagline">LLM과 데이터로 실제 문제를 푸는 서비스를 만듭니다.</p>
+      <dl class="contact">
+        <div><dt>메일</dt><dd><a href="mailto:jinwoooh30@naver.com">jinwoooh30@naver.com</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/jinwoo1103" target="_blank" rel="noopener noreferrer">jinwoo1103</a></dd></div>
+        <div><dt>기술</dt><dd>Python, SQL, LLM API, RAG, Machine Learning</dd></div>
+      </dl>
+      <a class="btn primary" href="#projects">프로젝트 보기</a>
+      <!-- TODO 이력서: resume.pdf를 이 폴더에 넣고 주석 해제
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">이력서 PDF</a>
+      -->
+    </aside>
+
+    <div class="panel record">
+      <section id="education">
+        <h2>학력</h2>
+        <div class="edu">
+          <div>
+            <p class="school"><b>세종대학교 인공지능학과</b><br>22학번</p>
+            <dl class="scores">
+              <div><dt>전공 평점</dt><dd>4.3 <small>/ 4.5</small></dd></div>
+              <div><dt>전체 평점</dt><dd>4.0 <small>/ 4.5</small></dd></div>
+              <div><dt>취득 학점</dt><dd>118 <small>/ 130</small></dd></div>
+            </dl>
+          </div>
+          <div>
+            <div class="charthead">
+              <span>학기별 평점</span>
+              <span class="legend"><span><i style="background:#c3002f"></i>전공</span><span><i style="background:#51626f"></i>전체</span></span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="gpa-chart" role="group" aria-label="1학년 1학기부터 3학년 2학기까지 학기별 전공·전체 평점 그래프" viewBox="0 0 480 170"></svg>
+              <div id="chart-tooltip" class="tooltip"></div>
+            </div>
+            <!-- TODO 아래 gradeData를 성적표 값으로 확인한 뒤 이 줄을 삭제하세요 -->
+            <p class="chart-note">학기별 값은 근삿값입니다.</p>
+          </div>
         </div>
-      </div>
-      <div class="hero-side">
-        <!-- TODO 프로필 사진: profile.jpg를 이 폴더에 넣고 주석 해제
-        <img class="photo" src="profile.jpg" alt="Jinwoo 프로필 사진">
-        -->
-        <dl class="facts">
-          <div><dt>교내외 수상</dt><dd>5건</dd></div>
-          <div><dt>교내 코딩 경진대회</dt><dd>최우수상</dd></div>
-          <div><dt>전공 평점</dt><dd>4.3 <small>/ 4.5</small></dd></div>
-        </dl>
-      </div>
+      </section>
+
+      <section id="awards">
+        <h2>수상 경력</h2>
+        <!-- TODO 수상 연월: 설명 앞에 "2025.11 · "처럼 추가 -->
+        <ul class="rows">
+          <li><b>교내 코딩 경진대회</b><strong>최우수상</strong><span>AI 도구를 활용한 문제 해결</span></li>
+          <li><b>교내 코딩 경진대회</b><strong>우수상</strong><span>AI 활용 알고리즘 문제 해결, 반례와 테스트로 검증</span></li>
+          <li><b>교내 AI 경진대회</b><strong>우수상</strong><span>Web Agent 다음 행동 예측</span></li>
+          <li><b>경기도 AI×공공·사회 데이터 공모전</b><strong>우수상</strong><span>폭염 사각지대 경로당 분석</span></li>
+          <li><b>Upstage API 학술제</b><strong>장려상</strong><span>CourseMate</span></li>
+        </ul>
+      </section>
+
+      <section id="certs">
+        <h2>자격증</h2>
+        <ul class="certs">
+          <li><b>ADsP</b> 데이터분석 준전문가</li>
+          <li><b>SQLD</b> SQL 개발자</li>
+          <li><b>컴퓨터활용능력</b> 2급</li>
+        </ul>
+      </section>
     </div>
   </div>
 
@@ -266,51 +307,15 @@
     </div>
   </section>
 
-  <section class="container">
-    <div class="bottom">
-      <div class="panel" id="awards">
-        <h2>수상 및 자격증</h2>
-        <!-- TODO 수상 연월: 설명 앞에 "2025.11 · "처럼 추가 -->
-        <ul class="rows">
-          <li><b>교내 코딩 경진대회</b><strong>최우수상</strong><span>AI 도구를 활용한 문제 해결</span></li>
-          <li><b>교내 코딩 경진대회</b><strong>우수상</strong><span>AI 활용 알고리즘 문제 해결, 반례와 테스트로 검증</span></li>
-          <li><b>교내 AI 경진대회</b><strong>우수상</strong><span>Web Agent 다음 행동 예측</span></li>
-          <li><b>경기도 AI×공공·사회 데이터 공모전</b><strong>우수상</strong><span>폭염 사각지대 경로당 분석</span></li>
-          <li><b>Upstage API 학술제</b><strong>장려상</strong><span>CourseMate</span></li>
-        </ul>
-        <p class="certs"><b>자격증</b>ADsP · SQLD · 컴퓨터활용능력 2급</p>
-      </div>
-
-      <div class="panel" id="education">
-        <h2>학력</h2>
-        <p class="school"><b>세종대학교 인공지능학과</b> · 22학번</p>
-        <dl class="scores">
-          <div><dt>전공</dt><dd>4.3 <small>/ 4.5</small></dd></div>
-          <div><dt>전체</dt><dd>4.0 <small>/ 4.5</small></dd></div>
-          <div><dt>취득 학점</dt><dd>118 <small>/ 130</small></dd></div>
-        </dl>
-        <div class="charthead">
-          <span>학기별 평점</span>
-          <span class="legend"><span><i style="background:#c3002f"></i>전공</span><span><i style="background:#51626f"></i>전체</span></span>
-        </div>
-        <div class="chart-wrap">
-          <svg id="gpa-chart" role="group" aria-label="1학년 1학기부터 3학년 2학기까지 학기별 전공·전체 평점 그래프" viewBox="0 0 480 170"></svg>
-          <div id="chart-tooltip" class="tooltip"></div>
-        </div>
-        <!-- TODO 아래 gradeData를 성적표 값으로 확인한 뒤 이 줄을 삭제하세요 -->
-        <p class="chart-note">학기별 값은 근삿값입니다.</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="footer" id="contact">
   <div class="container">
-    <span>© 2026 Jinwoo</span>
+    <span>© 2026 오진우</span>
     <span class="footer-links">
       <a href="https://github.com/jinwoo1103" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <!-- TODO 이메일·블로그: 주소를 바꾸고 주석 해제
-      <a href="mailto:이메일주소">이메일</a>
+      <a href="mailto:jinwoooh30@naver.com">메일</a>
+      <!-- TODO 블로그: 주소를 바꾸고 주석 해제
       <a href="블로그주소" target="_blank" rel="noopener noreferrer">Velog</a>
       -->
     </span>
